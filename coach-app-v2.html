@@ -740,22 +740,172 @@ reardelt1:{mus:['shoulders','back'],cam:[22,18,3.9,1.2,.2],
   return R=>{const h=R.hR;seg(cb,[.74,1.45,.5],h,true);seg(hd,[h.x-.05,h.y,h.z],[h.x+.05,h.y,h.z],true)}},
  pose:two({p:[0,.96,0],l:4,hL:[.25,.96,.06],eL:[1,0,0],hR:[.08,1.38,.5],eR:[-.6,-.2,-.8],fL:[.15,.08,.02],kL:[0,0,1]},{hR:[-.68,1.4,.08]})}
 };
+/* ---------- exercises added so every program exercise has a movement (fallback rig) ---------- */
+function barUpd(g,pl=.2){const bar=cy(g,.014,M.chrome),pls=[0,1,2,3].map(()=>cy(g,pl,M.plate,24));
+ return c=>{seg(bar,[-1.05,c.y,c.z],[1.05,c.y,c.z],true);[.78,.84,-.78,-.84].forEach((x,i)=>seg(pls[i],[x-.025,c.y,c.z],[x+.025,c.y,c.z],true))}}
+function flatBench(g){B(g,.3,.1,1.25,M.pad,0,.41,-.35);B(g,.1,.05,1.3,M.frame,0,.025,-.35);C(g,.04,[0,.05,.15],[0,.37,.15],M.frame);C(g,.04,[0,.05,-.85],[0,.37,-.85],M.frame)}
+function mat(g){B(g,.9,.012,2,M.mat,0,.006,0)}
+const barMid=R=>mid(R);
+const hing=(l,p,hy,hz)=>({p,l,hL:[.28,hy,hz],eL:[0,-.2,-1],fL:[.14,.08,-.05],kL:[0,0,1],dL:[0,0,1]});
+Object.assign(EX,{
+rdl:{mus:['hams','glutes','back'],cam:[75,10,4,.7,0],
+ build(g){const u=barUpd(g);return R=>u(mid(R))},
+ pose:s=>{const l=68*s,p=[0,.96-.08*s,-.3*s],S=sh(p,l,1);return kf({p,l,hL:[.28,S[1]-.55,S[2]+.04],eL:[0,-.2,-1],fL:[.14,.08,-.05*s],kL:[0,0,1],dL:[0,0,1]})}},
+deadlift:{mus:['back','glutes','hams'],cam:[75,10,4,.7,0],
+ build(g){const u=barUpd(g);return R=>u(mid(R))},
+ pose:s=>{const k=1-s,l=62*k,p=[0,.6+.36*s,-.35*k],S=sh(p,l,1);return kf({p,l,hL:[.28,Math.max(S[1]-.56,.24),S[2]+.04],eL:[0,-.2,-1],fL:[.14,.08,0],kL:[0,0,1],dL:[0,0,1]})}},
+bbrow:{mus:['back','biceps'],cam:[75,12,4,.7,0],
+ build(g){const u=barUpd(g);return R=>u(mid(R))},
+ pose:two({p:[0,.78,-.3],l:62,hL:[.3,.45,.15],eL:[0,0,-1],fL:[.14,.08,-.05],kL:[0,0,1]},{hL:[.3,.82,.05],eL:[.3,.5,-1]})},
+revdbrow:{mus:['back','biceps'],cam:[75,12,3.8,.7,0],
+ build(g){mat(g);return()=>{}},
+ pose:two({p:[0,.78,-.3],l:62,hL:[.2,.45,.15],eL:[0,0,-1],fL:[.14,.08,-.05],kL:[0,0,1],db:'x'},{hL:[.2,.82,.05],eL:[.3,.5,-1]})},
+ohp:{mus:['shoulders','triceps'],cam:[60,10,4,1.1,0],
+ build(g){const u=barUpd(g);return R=>u(mid(R))},
+ pose:two({p:[0,.96,0],l:0,hL:[.25,1.42,.14],eL:[1,-.8,.2],fL:[.14,.08,.03],kL:[0,0,1]},{hL:[.2,1.95,.02],eL:[1,-.2,-.3]})},
+declpress:{mus:['chest','triceps','shoulders'],cam:[48,16,3.9,.8,-.3],
+ build(g){B(g,.3,.1,1.25,M.pad,0,.4,-.3,-.26);B(g,.1,.05,1.3,M.frame,0,.025,-.35);C(g,.04,[0,.05,.2],[0,.5,.2],M.frame);C(g,.04,[0,.05,-.85],[0,.2,-.85],M.frame);
+  for(const x of[.55,-.55]){B(g,.07,1.3,.07,M.frame,x,.65,-.75);B(g,.14,.04,.1,M.frame,x,1.17,-.69)}const u=barUpd(g);return R=>u(mid(R))},
+ pose:two({p:[0,.62,0],l:-105,hL:[.3,.76,-.42],eL:[.7,-1,0],fL:[.22,.3,.55],kL:[.3,1,1],dL:[.2,0,1]},{hL:[.3,1.05,-.42]})},
+dbflat:{mus:['chest','triceps','shoulders'],cam:[48,16,3.9,.8,-.3],
+ build(g){flatBench(g);rack(g);return()=>{}},
+ pose:two({p:[0,.56,0],l:-90,hL:[.34,.72,-.42],eL:[.7,-1,0],fL:[.22,.08,.5],kL:[.3,1,1],dL:[.2,0,1],db:'x'},{hL:[.2,1.12,-.44]})},
+dblowinc:{mus:['chest','shoulders','triceps'],cam:[58,16,3.9,.85,-.2],
+ build(g){B(g,.3,.08,.36,M.pad,0,.45,.1);B(g,.3,.95,.08,M.pad,0,.628,-.388,-1.047);B(g,.1,.05,1.4,M.frame,0,.025,-.25);
+  C(g,.04,[0,.05,.1],[0,.41,.1],M.frame);C(g,.04,[0,.05,-.75],[0,.8,-.78],M.frame);rack(g);return()=>{}},
+ pose:two({p:[0,.6,0],l:-60,hL:[.34,.92,-.31],eL:[.7,-1,.2],fL:[.22,.1,.45],kL:[.3,1,1],dL:[.2,0,1],db:'x'},{hL:[.2,1.3,-.14]})},
+pullover:{mus:['chest','back'],cam:[70,14,3.8,.7,-.3],
+ build(g){flatBench(g);return()=>{}},
+ pose:two({p:[0,.56,0],l:-90,hL:[.08,1.1,-.45],eL:[1,0,0],fL:[.22,.08,.5],kL:[.3,1,1],dL:[.2,0,1],goblet:true},{hL:[.08,.64,-1.0]})},
+dbpreacher:{mus:['biceps'],cam:[70,10,3.4,.9,.2],
+ build(g){seatB(g);B(g,.4,.55,.07,M.pad,0,.82,.3,-.5);C(g,.04,[0,.05,.45],[0,.6,.3],M.frame);return()=>{}},
+ pose:two({p:[0,.57,0],l:-3,hL:[.2,.72,.42],eL:[0,-1,.3],fL:[.13,.1,.47],kL:[0,1,1],dL:[.15,0,1],db:'x'},{hL:[.2,1.18,.28],eL:[0,-1,.5]})},
+kelso:{mus:['back','shoulders'],cam:[70,12,3.6,.8,.1],
+ build(g){B(g,.4,.7,.08,M.pad,0,.76,.06,.96);C(g,.04,[0,.05,.5],[0,.6,.2],M.frame);C(g,.04,[0,.05,-.2],[0,.45,.0],M.frame);return()=>{}},
+ pose:two({p:[0,.75,-.3],l:55,hL:[.25,.5,.1],eL:[0,0,-1],fL:[.14,.08,-.05],kL:[0,0,1],db:'x'},{hL:[.25,.6,.1]})},
+scaption:{mus:['shoulders'],cam:[18,8,3.3,1.1,0],
+ build(g){rack(g);return()=>{}},
+ pose:two({p:[0,.96,0],l:5,hL:[.24,.92,.12],eL:[.3,-.2,-1],fL:[.14,.08,.03],kL:[0,0,1],db:'z'},{hL:[.6,1.4,.3]})},
+yraise:{mus:['shoulders','back'],cam:[30,8,3.4,1.2,0],
+ build(g){rack(g);return()=>{}},
+ pose:two({p:[0,.96,0],l:8,hL:[.15,.95,.3],eL:[.3,-.2,-1],fL:[.14,.08,.03],kL:[0,0,1],db:'z'},{hL:[.4,1.92,.08],eL:[1,0,-.3]})},
+hacksquat:{mus:['quads','glutes'],cam:[72,12,4,.8,.1],
+ build(g){B(g,.5,1.1,.08,M.pad,0,1.1,-.36,-.35);B(g,.7,.04,.6,M.frame,0,.02,.2);for(const x of[.4,-.4])C(g,.03,[x,.05,.5],[x,1.9,-.7],M.frame);return()=>{}},
+ pose:two({p:[0,.95,-.12],l:-18,hL:[.34,1.2,-.115],eL:[1,-.8,0],fL:[.16,.08,.12],kL:[.2,0,1],dL:[.2,0,1]},{p:[0,.57,.016],hL:[.34,.82,.02]})},
+bulgarian:{mus:['quads','glutes'],cam:[75,10,3.8,.7,0],
+ build(g){B(g,.4,.45,.8,M.pad,0,.225,-.8);rack(g);return()=>{}},
+ pose:s=>{const p=[0,.84-.29*s,.05+.1*s],S=sh(p,0,1);
+  return {p,l:0,hL:add3(S,[.04,-.55,.03]),hR:add3([-S[0],S[1],S[2]],[-.04,-.55,.03]),eL:[0,0,-1],eR:[0,0,-1],db:'z',
+   fL:[.12,.08,.4],fR:[-.12,.52,-.6],kL:[0,.3,1],kR:[0,-1,.2],dL:[0,0,1],dR:[0,-.5,-1]}}},
+smithhip:{mus:['glutes','hams'],cam:[75,12,4,.5,-.1],
+ build(g){B(g,.4,.45,.9,M.pad,0,.225,-.75);for(const x of[.62,-.62])B(g,.06,2,.06,M.frame,x,1,0);const u=barUpd(g,.18);return R=>u({y:R.p.y+.12,z:R.p.z+.03})},
+ pose:two({p:[0,.2,0],l:-58,hL:[.3,.32,.03],eL:[1,-.2,0],fL:[.14,.08,.5],kL:[0,1,.5],dL:[0,0,1]},{p:[0,.58,0],l:-103,hL:[.3,.7,.03]})},
+ext45:{mus:['back','glutes','hams'],cam:[75,12,3.8,.7,0],
+ build(g){B(g,.5,.1,.5,M.pad,0,.86,.1,-.78);for(const x of[.3,-.3]){C(g,.03,[x,.05,-.6],[x,.8,.05],M.frame);C(g,.03,[x,.05,.2],[x,.75,.1],M.frame)}B(g,.5,.05,.3,M.frame,0,.3,-.6);return()=>{}},
+ pose:s=>{const l=135-90*s,c=Math.cos(l*D),sn=Math.sin(l*D),p=[0,.95,0],h=x=>[x,p[1]+.62*c-.1*(-sn),.62*sn-.1*c];
+  return kf({p,l,hL:h(.12),eL:[1,0,0],fL:[.12,.4,-.52],kL:[0,1,-.2],dL:[0,-.7,-.7]})}},
+cabletwist:{mus:['core'],cam:[20,10,4,1.1,.1],
+ build(g){B(g,.14,2.3,.14,M.frame,1.05,1.15,0);pulley(g,[.97,1.3,0]);stack(g,1.4,0,Math.PI/2);const cb=cy(g,.006,M.cable,6);return R=>seg(cb,[.97,1.3,0],mid(R),true)},
+ pose:s=>{const x=.28*(1-2*s),z=.3;return kf({p:[0,.96,0],l:0,hL:[x+.06,1.3,z],hR:[x-.06,1.3,z],eL:[.3,-.3,-1],eR:[-.3,-.3,-1],fL:[.14,.08,.03],kL:[0,0,1]})}},
+cableobl:{mus:['core'],cam:[20,10,4,1.1,.1],
+ build(g){B(g,.14,2.3,.14,M.frame,1.05,1.15,0);pulley(g,[.97,1.8,0]);stack(g,1.4,0,Math.PI/2);const cb=cy(g,.006,M.cable,6);return R=>seg(cb,[.97,1.8,0],mid(R),true)},
+ pose:s=>{const l=15*s,p=[0,.96,0],x=.3-.4*s,y=1.7-.62*s,z=.18+.2*s;
+  return kf({p,l,hL:[x,y,z],hR:[x-.12,y,z],eL:[.3,-.3,-1],eR:[-.3,-.3,-1],fL:[.14,.08,.03],kL:[0,0,1]})}},
+/* ----- stretches / mobility (slow, held positions) ----- */
+'st_bench_t-spine_mobilization':{noW:true,mus:['back'],cam:[70,12,3.6,.6,.3],
+ build(g){B(g,.5,.45,.5,M.pad,0,.225,1.0);return()=>{}},
+ pose:two({p:[0,.52,0],l:70,hL:[.2,.47,.85],eL:[1,.3,0],fL:[.11,.08,-.43],kL:[0,-.5,1],dL:[0,0,-1]},{l:90})},
+'st_figure_4_glute_stretch':{noW:true,mus:['glutes'],cam:[75,22,3.2,.3,0],
+ build(g){mat(g);return()=>{}},
+ pose:two({p:[0,.13,0],l:-90,hL:[.28,.05,-.05],eL:[1,.2,0],fL:[.12,.08,.45],kL:[0,1,0],dL:[0,0,1],fR:[-.12,.08,.45],kR:[0,1,0]},{fL:[.12,.3,.38],kL:[0,1,.2],fR:[-.02,.5,.18],kR:[-1,.3,.2]})},
+'st_lat_stretch':{noW:true,mus:['back'],cam:[70,14,3.6,.4,.1],
+ build(g){mat(g);return()=>{}},
+ pose:two({p:[0,.52,0],l:30,hL:[.2,.75,.65],eL:[1,.3,0],fL:[.11,.08,-.43],kL:[0,-.5,1],dL:[0,0,-1]},{p:[0,.22,-.38],l:88,hL:[.2,.06,.55]})},
+'st_pec_stretch':{noW:true,mus:['chest','shoulders'],cam:[70,10,3.6,1.1,0],
+ build(g){mat(g);return()=>{}},
+ pose:two({p:[0,.96,0],l:0,hL:[.15,1.0,-.28],eL:[1,0,-.3],fL:[.14,.08,.03],kL:[0,0,1]},{l:-4,hL:[.12,1.15,-.4]})},
+'st_rollover_into_v-sits':{noW:true,mus:['core'],cam:[75,18,3.8,.4,.2],
+ build(g){mat(g);return()=>{}},
+ pose:two({p:[0,.13,0],l:-90,hL:[.28,.05,-.05],eL:[1,.2,0],fL:[.1,.83,.4],kL:[0,1,0],dL:[0,1,.3]},{l:-30,hL:[.2,.55,.3],fL:[.1,.55,.7],dL:[0,.5,.87]})},
+'st_stretching_on_floor':{noW:true,mus:['back','glutes'],cam:[75,22,3.2,.3,0],
+ build(g){mat(g);return()=>{}},
+ pose:two({p:[0,.13,0],l:-90,hL:[.28,.05,-.05],eL:[1,.2,0],fL:[.13,.08,.5],kL:[0,1,.3],dL:[0,0,1]},{fL:[.12,.45,.2],kL:[0,1,.3],hL:[.2,.35,.0]})},
+'st_worlds_greatest_stretch':{noW:true,mus:['quads','glutes','back'],cam:[70,14,3.8,.5,.1],
+ build(g){mat(g);return()=>{}},
+ pose:two({p:[0,.5,.05],l:75,hL:[.05,.07,.5],hR:[-.05,.07,.5],eL:[1,0,0],eR:[-1,0,0],fL:[.12,.08,.62],fR:[-.12,.08,-.55],kL:[0,.3,1],kR:[0,1,-.2],dL:[0,0,1],dR:[0,-.5,-1]},{hR:[-.19,1.17,.5],eR:[-1,0,0]})}
+});
+
 const HI={chest:['torso'],back:['torso'],core:['torso','pelvis'],shoulders:['shL','shR'],biceps:['uaL','uaR'],triceps:['uaL','uaR'],quads:['thL','thR'],hams:['thL','thR'],glutes:['pelvis'],calves:['skL','skR'],pelvic:['pelvis'],forearms:['faL','faR'],adductors:['thL','thR']};
 
 /* ---------- 3D stage (engine is the same one used in the standalone page; no program text lives here) ---------- */
 const $s=id=>document.getElementById(id);
 let renderer,scene,camera,rig,eqG,upd,cur=null,curMus=[],cam={},T=0,booted=false,playing=true,want=null,warned=false;
 try{playing=!matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+
+/* ---------- optional GLB layer: models/{exerciseId}.glb (+ models/manifest.json). Missing or broken file => the built-in rig is used ---------- */
+const GLB={base:'models/',avail:null,man:null,cache:new Map(),failed:new Set(),lib:null,cur:null,max:4};
+const MUKEY={chest:['chest','pec','pecs','pectoral','pectorals'],back:['back','lat','lats','trap','traps','rhomboid','rhomboids'],shoulders:['shoulder','shoulders','delt','delts','deltoid','deltoids'],biceps:['bicep','biceps'],triceps:['tricep','triceps'],quads:['quad','quads','quadriceps'],hams:['ham','hams','hamstring','hamstrings'],glutes:['glute','glutes','gluteus'],calves:['calf','calves'],core:['core','abs','abdominals','abdomen'],forearms:['forearm','forearms'],adductors:['adductor','adductors']};
+const MUKEY2={calves:'calves'};
+function glbManifest(){
+ if(!GLB.man)GLB.man=fetch(GLB.base+'manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(a=>{GLB.avail=new Set(Array.isArray(a)?a:(a&&a.models)||[]);return GLB.avail}).catch(()=>{GLB.avail=new Set();return GLB.avail});
+ return GLB.man;
+}
+function loadScript(u){return new Promise((ok,no)=>{const s=document.createElement('script'),t=setTimeout(()=>{s.remove();no(new Error('timeout'))},12000);s.src=u;s.onload=()=>{clearTimeout(t);ok()};s.onerror=()=>{clearTimeout(t);s.remove();no(new Error('load'))};document.head.appendChild(s)})}
+function glbLib(){
+ if(window.THREE&&THREE.GLTFLoader)return Promise.resolve();
+ if(!GLB.lib)GLB.lib=loadScript('https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js').catch(()=>loadScript('https://unpkg.com/three@0.147.0/examples/js/loaders/GLTFLoader.js')).then(()=>{if(!THREE.GLTFLoader)throw new Error('no GLTFLoader')}).catch(e=>{GLB.lib=null;throw e});
+ return GLB.lib;
+}
+function freeGLB(o){o.traverse(n=>{if(n.geometry)n.geometry.dispose();const ms=n.material?(Array.isArray(n.material)?n.material:[n.material]):[];ms.forEach(m=>{for(const k in m){const v=m[k];if(v&&v.isTexture)v.dispose()}if(m!==M.hot&&m.dispose)m.dispose()})})}
+/* one loader for everything; the cache means switching back to an exercise never reloads it */
+function loadModel(id){
+ if(GLB.cache.has(id)){const p=GLB.cache.get(id);GLB.cache.delete(id);GLB.cache.set(id,p);return p}
+ const p=glbLib().then(()=>new Promise((ok,no)=>{
+  const t=setTimeout(()=>no(new Error('timeout')),20000);
+  new THREE.GLTFLoader().load(GLB.base+encodeURIComponent(id)+'.glb',g=>{clearTimeout(t);
+   const root=g.scene;root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;
+    const ms=Array.isArray(o.material)?o.material:[o.material];o.userData.base=ms.slice();o.userData.names=[o.name].concat(ms.map(m=>m&&m.name||''))}});
+   ok({root,clips:g.animations||[]})},undefined,e=>{clearTimeout(t);no(e||new Error('glb'))})}));
+ GLB.cache.set(id,p);p.catch(()=>GLB.cache.delete(id));
+ while(GLB.cache.size>GLB.max){const k=GLB.cache.keys().next().value;if(GLB.cur&&GLB.cur.id===k)break;const old=GLB.cache.get(k);GLB.cache.delete(k);old.then(m=>freeGLB(m.root),()=>{})}
+ return p;
+}
+function glbHit(names,mus){
+ const tk=names.join(' ').toLowerCase().split(/[^a-z]+/).filter(Boolean);
+ return mus.some(m=>(MUKEY[m]||[m]).some(a=>tk.includes(a)));
+}
+function clearGLB(){
+ if(GLB.cur){try{scene.remove(GLB.cur.root);GLB.cur.mixer.stopAllAction()}catch(e){}GLB.cur=null}
+ if(rig)rig.g.visible=true;if(eqG)eqG.visible=true;
+}
+function showGLB(id,m){
+ clearGLB();
+ const root=m.root,mixer=new THREE.AnimationMixer(root);
+ root.traverse(o=>{if(!o.isMesh)return;const b=o.userData.base;
+  o.material=glbHit(o.userData.names,curMus)?M.hot:(b.length>1?b:b[0])});
+ const clip=m.clips.find(c=>c.name.toLowerCase()===id.toLowerCase())||m.clips.find(c=>/^(exercise|main|loop|action)$/i.test(c.name))||m.clips[0];
+ if(clip){const a=mixer.clipAction(clip);a.setLoop(THREE.LoopRepeat,Infinity);a.play()}
+ scene.add(root);if(rig)rig.g.visible=false;if(eqG)eqG.visible=false;
+ GLB.cur={id,root,mixer};
+}
+function tryGLB(id){
+ glbManifest().then(av=>{if(!av.has(id)||GLB.failed.has(id))return;
+  return loadModel(id).then(m=>{if(want&&want.id===id&&cur===id)showGLB(id,m)})})
+ .catch(err=>{GLB.failed.add(id);clearGLB();try{console.warn('GLB fallback for',id,err&&err.message)}catch(e){}});
+}
 function apply(){
  if(!renderer||!want||want.id===cur)return;
- const id=want.id,e=EX[id];if(!e)return;cur=id;curMus=want.mus||[];
- if(eqG){scene.remove(eqG);eqG.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
- eqG=new THREE.Group();scene.add(eqG);upd=e.build(eqG)||(()=>{});
- for(const k in rig.mats)rig.mats[k].material=M.body;
- curMus.forEach(m=>(HI[m]||[]).forEach(k=>{if(rig.mats[k])rig.mats[k].material=M.hot}));
- resetCam();
+ const id=want.id,e=EX[id];
+ if(!e&&!(GLB.avail&&GLB.avail.has(id)))return;
+ cur=id;curMus=want.mus||[];clearGLB();
+ if(eqG){scene.remove(eqG);eqG.traverse(o=>{if(o.geometry)o.geometry.dispose()});eqG=null}
+ if(e){eqG=new THREE.Group();scene.add(eqG);upd=e.build(eqG)||(()=>{});
+  for(const k in rig.mats)rig.mats[k].material=M.body;
+  curMus.forEach(m=>(HI[m]||[]).forEach(k=>{if(rig.mats[k])rig.mats[k].material=M.hot}))}
+ else{upd=()=>{};rig.g.visible=false}
+ resetCam();tryGLB(id);
 }
-function resetCam(){if(!cur)return;const c=EX[cur].cam;cam={az:c[0],el:c[1],r:c[2],y:c[3],z:c[4]}}
+function resetCam(){if(!cur)return;const c=(EX[cur]&&EX[cur].cam)||[40,12,3.8,1,0];cam={az:c[0],el:c[1],r:c[2],y:c[3],z:c[4]}}
 function placeCam(){const a=cam.az*D,e=cam.el*D,r=cam.r*Math.max(1,Math.pow(1.3/camera.aspect,.75));camera.position.set(r*Math.sin(a)*Math.cos(e),cam.y+r*Math.sin(e),cam.z+r*Math.cos(a)*Math.cos(e));camera.lookAt(0,cam.y,cam.z)}
 function initStage(){
  const fig=$s('fig'),cv=document.createElement('canvas');fig.prepend(cv);
@@ -781,7 +931,8 @@ function initStage(){
  let vis=true;const io=new IntersectionObserver(([en])=>{vis=en.isIntersecting});io.observe(fig);
  let last=performance.now();
  const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;requestAnimationFrame(loop);if(!vis||!cur)return;
-  if(playing)T+=dt;const e=EX[cur];const P=3.2,s=playing||T>0?.5-.5*Math.cos(2*Math.PI*T/P):.5;
+  if(GLB.cur){GLB.cur.mixer.timeScale=playing?1:0;GLB.cur.mixer.update(dt);placeCam();renderer.render(scene,camera);return}
+  const e=EX[cur];if(!e)return;if(playing)T+=dt;const P=3.2,s=playing||T>0?.5-.5*Math.cos(2*Math.PI*T/P):.5;
   const po=e.pose(s,T),R=pose2rig(rig,po);R.s=s;R.T=T;R.th=po.th;R.po=po;upd(R);placeCam();renderer.render(scene,camera)};
  const m=$s('msg');if(m)m.remove();apply();requestAnimationFrame(loop);
 }
@@ -791,8 +942,8 @@ function bootStage(){
  return booted;
 }
 window.GYM3D={
- has:id=>!!EX[id],
- boot:bootStage,
+ has:id=>!!EX[id]||!!(GLB.avail&&GLB.avail.has(id)),
+ boot(){const r=bootStage();if(r)glbManifest();return r},glb:GLB,
  set(id,mus){want={id,mus};apply()},
  toggle(){playing=!playing;return playing},
  isPlaying:()=>playing,
@@ -825,7 +976,7 @@ ar:{
  gPendT:'حسابك اتسجّل ✅',gPendX:'بانتظار تفعيل الكوتش لاشتراكك. أول ما يفعّله اضغط "تحديث الحالة".',
  gOffT:'الاشتراك موقوف',gOffX:'كلّم الكوتش لإعادة التفعيل.',
  gExpT:'الاشتراك انتهى',gExpX:'كلّم الكوتش للتجديد، وبعدها اضغط "تحديث الحالة".',
- wlHello:'أهلاً بيك',wlProgram:'برنامجك',wlSub:'الاشتراك',wlToday:'تمرين النهارده',wlStart:'ابدأ',wlAdmin:'لوحة الكوتش',
+ wlHello:'أهلاً بيك',wlProgram:'برنامجك',wlSub:'الاشتراك',wlToday:'تمرين النهارده',wlStart:'ابدأ',wlCycle:'ابدأ من اليوم الأول بالترتيب',wlAdmin:'لوحة الكوتش',
  wlCoachSub:'حساب الكوتش',wlSubVal:'لحد {0}',wlRestDay:'يوم راحة 😴',wlEx:'عدد التمارين {0}',wlNoProg:'لسه ما اتحطش لك برنامج. كلّم الكوتش.',
  alertDays:'⏳ باقي {0} على انتهاء اشتراكك. كلّم الكوتش للتجديد وكمّل بدون انقطاع.',
  dOne:'يوم واحد',dTwo:'يومين',dFew:'{0} أيام',dMany:'{0} يوم',
@@ -835,7 +986,7 @@ ar:{
  stageLoading:'بيحمّل الرسوم ثلاثية الأبعاد…',stageHint:'اسحب يمين وشمال علشان تلف حوالين الجهاز',aPrev:'التمرين اللي قبله',aPlay:'إيقاف/تشغيل الحركة',aNext:'التمرين اللي بعده',aReset:'رجّع الكاميرا',
  noProgCoach:'البرنامج ده لسه ما اتنشرش. افتح "لوحة الكوتش" وارفع ملف البرنامج.',noProg:'البرنامج لسه ما اتحطش. كلّم الكوتش.',
  restDayT:'يوم راحة 😴',restDayX:'نوم كويس، مياه، وأكل صح. الجسم بيكبر وهو بيرتاح.',
- whyFirst:'ليه التمارين دي الأول؟',
+ whyFirst:'ملاحظة اليوم',
  setsReps:'مجموعات × عدّات',restL:'الراحة',needL:'هتحتاج',tech:'شرح التكنيك',weightL:'الوزن اللي شلته (كجم)',setAria:'مجموعة {0}',
  srcV:'عدد التكرارات من الفيديو، والمجاميع (3) من عند الكوتش.',srcS:'التكرارات والمجاميع مقترحة، الفيديو بيعرض الحركة من غير رقم.',
  doneDay:'خلّصت اليوم كله — برافو! 💪',doneOf:'خلصت {0} من {1} مجموعة',
@@ -867,7 +1018,7 @@ en:{
  gPendT:'Your account is registered ✅',gPendX:'Waiting for your coach to activate your subscription. Once done, tap "Refresh status".',
  gOffT:'Subscription suspended',gOffX:'Contact your coach to reactivate it.',
  gExpT:'Subscription expired',gExpX:'Contact your coach to renew, then tap "Refresh status".',
- wlHello:'Welcome',wlProgram:'Your program',wlSub:'Subscription',wlToday:"Today's workout",wlStart:'Start',wlAdmin:'Coach panel',
+ wlHello:'Welcome',wlProgram:'Your program',wlSub:'Subscription',wlToday:"Today's workout",wlStart:'Start',wlCycle:'Start from Day 1 and follow the order',wlAdmin:'Coach panel',
  wlCoachSub:'Coach account',wlSubVal:'Until {0}',wlRestDay:'Rest day 😴',wlEx:'{0} exercises',wlNoProg:'No program has been assigned yet. Contact your coach.',
  alertDays:'⏳ {0} left on your subscription. Ask your coach to renew and keep going without a break.',
  dOne:'1 day',dTwo:'2 days',dFew:'{0} days',dMany:'{0} days',
@@ -877,7 +1028,7 @@ en:{
  stageLoading:'Loading 3D…',stageHint:'Swipe left and right to rotate around the machine',aPrev:'Previous exercise',aPlay:'Play / pause motion',aNext:'Next exercise',aReset:'Reset camera',
  noProgCoach:'This program has not been published yet. Open the Coach panel and upload the program file.',noProg:'No program yet. Contact your coach.',
  restDayT:'Rest day 😴',restDayX:'Sleep well, drink water and eat right. You grow while you rest.',
- whyFirst:'Why these exercises first?',
+ whyFirst:'Day note',
  setsReps:'Sets × reps',restL:'Rest',needL:'You need',tech:'Technique',weightL:'Weight lifted (kg)',setAria:'Set {0}',
  srcV:'Reps come from the video; sets (3) are chosen by the coach.',srcS:'Reps and sets are suggested; the video shows the move without a number.',
  doneDay:'Day complete — great job! 💪',doneOf:'{0} of {1} sets done',
@@ -1060,7 +1211,8 @@ async function loadProgress(){
 }
 
 /* ---------------- الواجهة الافتتاحية ---------------- */
-function todayDay(){const idx=DOW[new Date().getDay()];return days.find(d=>d.i===idx)||days[0]}
+const isCycle=()=>!!(days[0]&&days[0].cycle);
+function todayDay(){if(isCycle())return days[0];const idx=DOW[new Date().getDay()];return days.find(d=>d.i===idx)||days[0]}
 function alertHtml(st){
   if(!st||st.key!=='ok'||st.days>6)return '';
   return t('alertDays',daysTxt(st.days));
@@ -1071,7 +1223,7 @@ function renderWelcome(){
   $('wlProg').textContent=progName(viewProg);
   $('wlSubV').textContent=st.key==='coach'?t('wlCoachSub'):t('wlSubVal',fmt(me.expires_at));
   const d=todayDay();
-  $('wlTodayV').textContent=!d?'—':(d.rest||!d.ex.length)?t('wlRestDay'):L(d,'s')+' · '+t('wlEx',d.ex.length);
+  $('wlTodayV').textContent=!d?'—':isCycle()?t('wlCycle'):(d.rest||!d.ex.length)?t('wlRestDay'):L(d,'s')+' · '+t('wlEx',d.ex.length);
   $('wlNote').innerHTML=me.coach_note?`<div class="cnote"><b>${esc(t('coachNote'))}</b>${esc(me.coach_note)}</div>`:'';
   const a=alertHtml(st);$('wlAlert').innerHTML=a?`<div class="alertb"><span>${esc(a)}</span></div>`:'';
   msg($('wlMsg'),'warn',days.length?'':t('wlNoProg'));
@@ -1092,14 +1244,19 @@ function renderApp(){
   $('subMsg').innerHTML=a&&!dismissed?`<div class="alertb"><span>${esc(a)}</span><button type="button" id="alertX" aria-label="x">✕</button></div>`:'';
   const ax=$('alertX');if(ax)ax.onclick=()=>{try{sessionStorage.setItem(dismissKey(),'1')}catch(e){}$('subMsg').innerHTML=''};
   $('coachNote').innerHTML=me.coach_note?`<div class="cnote"><b>${esc(t('coachNote'))}</b>${esc(me.coach_note)}</div>`:'';
-  $('viewBox').hidden=!(me.is_coach&&programs.length>1);
-  if(me.is_coach)$('viewSel').innerHTML=programs.map(g=>`<option value="${esc(g.id)}"${g.id===viewProg?' selected':''}>${esc(g.name)}</option>`).join('');
+  updViewBox();
   if(days.length&&!days.some(d=>d.i===day)){const td=todayDay();day=td?td.i:days[0].i}
   setTab(tab==='admin'&&me.is_coach?'admin':'prog');
   renderDays();renderEx();renderNote();renderTrack();
 }
 $('viewSel').onchange=async()=>{viewProg=$('viewSel').value;openEx=null;try{await loadProgram(viewProg)}catch(e){msg($('progMsg'),'bad',errMsg(e));return}renderApp()};
+function updViewBox(){
+  if(!me)return;
+  $('viewBox').hidden=!(me.is_coach&&programs.length>1);
+  if(me.is_coach)$('viewSel').innerHTML=programs.map(g=>`<option value="${esc(g.id)}"${g.id===viewProg?' selected':''}>${esc(g.name)}</option>`).join('');
+}
 function setTab(x){
+  if(x==='prog')updViewBox();
   tab=x;$('vProg').hidden=x!=='prog';$('vAdmin').hidden=x!=='admin';
   $('nProg').setAttribute('aria-selected',String(x==='prog'));$('nAdmin').setAttribute('aria-selected',String(x==='admin'));
   if(x==='admin')loadAdmin();
@@ -1107,7 +1264,7 @@ function setTab(x){
 $('nProg').onclick=()=>setTab('prog');$('nAdmin').onclick=()=>setTab('admin');
 
 function renderDays(){
-  const idx=DOW[new Date().getDay()];
+  const idx=isCycle()?-1:DOW[new Date().getDay()];
   $('days').innerHTML=days.map(d=>`<button type="button" role="tab" data-i="${d.i}" class="${d.i===idx?'today':''}" aria-selected="${d.i===day}"><small>${esc(d.n)}</small>${esc(L(d,'s'))}</button>`).join('');
 }
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.i;openEx=null;renderDays();renderEx()});
